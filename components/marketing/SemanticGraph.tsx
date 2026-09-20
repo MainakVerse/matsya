@@ -125,9 +125,9 @@ export function SemanticGraph() {
   return (
     <section
       id="semantic-graph"
-      className="flex max-h-[98vh] min-h-[98vh] w-full flex-col overflow-hidden bg-background pb-4 pt-3"
+      className="flex w-full flex-col bg-background py-10 lg:max-h-[98vh] lg:min-h-[98vh] lg:overflow-hidden lg:pb-4 lg:pt-3"
     >
-      <div className="container flex h-full min-h-0 flex-col gap-3">
+      <div className="container flex min-h-0 flex-col gap-5 lg:h-full lg:gap-3">
         {/* Row 1 — headline, capability strip, testimonial */}
         <div className="grid shrink-0 grid-cols-1 gap-4 lg:grid-cols-[1.15fr_1.5fr_0.8fr]">
           <div className="flex flex-col gap-1.5">
@@ -135,14 +135,14 @@ export function SemanticGraph() {
               The Semantic Graph
               <span className="h-px w-8 bg-primary/40" aria-hidden="true" />
             </span>
-            <h2 className="font-heading text-[1.75rem] font-bold leading-[1.1] tracking-tight text-primary xl:text-[2rem]">
+            <h2 className="font-heading text-[1.6rem] font-bold leading-[1.1] tracking-tight text-primary sm:text-[1.75rem] xl:text-[2rem]">
               The <span className="italic text-accent">compounding</span> asset
               <br />
               for your enterprise.
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4 lg:gap-x-4">
             {CAPABILITIES.map((c) => (
               <div key={c.title} className="flex flex-col gap-1">
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary" aria-hidden="true">
@@ -165,11 +165,13 @@ export function SemanticGraph() {
         </div>
 
         {/* Row 2 — explorer: rail, canvas, impact panel */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 items-stretch gap-3 lg:grid-cols-[0.6fr_1.95fr_1.15fr]">
+        <div className="grid min-h-0 grid-cols-1 items-stretch gap-3 lg:flex-1 lg:grid-cols-[0.6fr_1.95fr_1.15fr]">
           {/* Left rail */}
-          <div className="flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl border border-primary/40 bg-card p-2.5 shadow-lg shadow-primary/10">
+          <div className="flex min-h-0 flex-col gap-2 rounded-xl border border-primary/40 bg-card p-2.5 shadow-lg shadow-primary/10 lg:overflow-hidden">
             <p className="shrink-0 text-[11px] font-bold text-foreground">Data Assets</p>
-            <ul className="flex min-h-0 flex-col gap-px overflow-hidden">
+            {/* Two columns while stacked — nine rows in one narrow column would
+                push the canvas far down the page. */}
+            <ul className="grid min-h-0 grid-cols-2 gap-x-3 gap-y-px sm:grid-cols-3 lg:flex lg:flex-col lg:overflow-hidden">
               {DATA_ASSETS.map((a) => (
                 <li
                   key={a.label}
@@ -182,8 +184,8 @@ export function SemanticGraph() {
                 </li>
               ))}
             </ul>
-            <div className="mt-1 flex min-h-0 shrink-0 flex-col gap-1 border-t border-border pt-2">
-              <p className="text-[11px] font-bold text-foreground">Filters</p>
+            <div className="mt-1 grid min-h-0 shrink-0 grid-cols-2 gap-1 border-t border-border pt-2 sm:grid-cols-4 lg:flex lg:flex-col">
+              <p className="col-span-full text-[11px] font-bold text-foreground">Filters</p>
               {FILTERS.map((f) => (
                 <div
                   key={f}
@@ -199,8 +201,8 @@ export function SemanticGraph() {
           {/* Canvas */}
           <div className="flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl border border-primary/40 bg-card p-2.5 shadow-lg shadow-primary/10">
             {/* Toolbar */}
-            <div className="flex shrink-0 items-center gap-2">
-              <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md border border-border px-2 py-1.5">
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <div className="flex min-w-0 flex-1 basis-full items-center gap-1.5 rounded-md border border-border px-2 py-1.5 sm:basis-0">
                 <Search className="h-3 w-3 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <span className="truncate text-[10px] text-muted-foreground">
                   Search for data assets, business rules, processes, or ask a question…
@@ -216,8 +218,11 @@ export function SemanticGraph() {
               </div>
             </div>
 
-            {/* Graph surface */}
-            <div className="relative min-h-0 flex-1 overflow-hidden rounded-lg bg-secondary/25">
+            {/* Nodes are percentage-positioned but fixed-width, so below ~560px
+                they would collide. The surface scrolls sideways instead, keeping
+                the designed geometry and every node reachable. */}
+            <div className="min-h-0 flex-1 overflow-x-auto overflow-y-hidden lg:overflow-visible">
+              <div className="relative h-[420px] min-w-[560px] overflow-hidden rounded-lg bg-secondary/25 sm:h-[460px] lg:h-full lg:min-w-0">
               {/* Legend */}
               <ul className="absolute left-2 top-2 z-20 flex flex-col gap-[3px]">
                 {LEGEND.map((l) => (
@@ -308,6 +313,7 @@ export function SemanticGraph() {
                   Downstream
                 </span>
               </div>
+              </div>
             </div>
           </div>
 
@@ -315,7 +321,7 @@ export function SemanticGraph() {
         </div>
 
         {/* Row 3 — outcomes */}
-        <div className="grid shrink-0 grid-cols-2 gap-x-4 gap-y-2 rounded-xl border border-primary/40 bg-card px-4 py-2.5 shadow-lg shadow-primary/10 lg:grid-cols-4">
+        <div className="grid shrink-0 grid-cols-1 gap-x-4 gap-y-3 rounded-xl border border-primary/40 bg-card px-4 py-2.5 shadow-lg shadow-primary/10 xs:grid-cols-2 lg:grid-cols-4 lg:gap-y-2">
           {OUTCOMES.map((o, i) => (
             <div
               key={o.title}

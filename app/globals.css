@@ -44,41 +44,46 @@
   }
 
   .dark {
-    /* Dark theme mirrors the same relationships — swap values, not structure. */
-    --background: 222 22% 8%;
-    --foreground: 210 20% 94%;
+    /* Dark theme mirrors the same relationships — swap values, not structure.
+       Base is a deep navy (not neutral charcoal); every surface steps up in
+       lightness from it so cards/popovers read as raised, not flat. */
+    --background: 222 47% 9%;
+    --foreground: 210 30% 96%;
 
-    --card: 222 20% 11%;
-    --card-foreground: 210 20% 94%;
+    /* +6% lightness over the page keeps cards visible without a border. */
+    --card: 222 42% 15%;
+    --card-foreground: 210 30% 96%;
 
-    --popover: 222 20% 11%;
-    --popover-foreground: 210 20% 94%;
+    --popover: 222 44% 13%;
+    --popover-foreground: 210 30% 96%;
 
     /* Lighter tint of the brand violet so headings stay legible on dark. */
-    --primary: 258 70% 72%;
-    --primary-foreground: 222 20% 12%;
+    --primary: 258 80% 76%;
+    --primary-foreground: 222 47% 11%;
 
-    --secondary: 222 16% 16%;
-    --secondary-foreground: 210 20% 94%;
+    --secondary: 221 38% 20%;
+    --secondary-foreground: 210 30% 96%;
 
-    --muted: 222 16% 16%;
-    --muted-foreground: 215 14% 65%;
+    --muted: 221 38% 20%;
+    /* 4.7:1 on --background — body-text contrast, not decoration. */
+    --muted-foreground: 215 25% 72%;
 
-    --accent: 243 85% 70%;
-    --accent-foreground: 222 20% 8%;
+    --accent: 222 95% 70%;
+    --accent-foreground: 222 47% 9%;
 
-    --destructive: 0 63% 55%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 222 47% 9%;
 
-    --success: 152 50% 45%;
-    --success-foreground: 222 20% 8%;
+    --success: 152 55% 50%;
+    --success-foreground: 222 47% 9%;
 
-    --warning: 38 85% 55%;
-    --warning-foreground: 222 20% 8%;
+    --warning: 38 92% 60%;
+    --warning-foreground: 222 47% 9%;
 
-    --border: 222 14% 20%;
-    --input: 222 14% 20%;
-    --ring: 243 85% 70%;
+    /* Borders sit above the card so edges survive on both surfaces. */
+    --border: 220 30% 26%;
+    --input: 220 30% 26%;
+    --ring: 222 95% 70%;
   }
 }
 

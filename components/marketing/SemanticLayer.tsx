@@ -16,16 +16,18 @@ const OUTCOMES = [
 ];
 
 export function SemanticLayer() {
+  // The viewport lock is a desktop composition. On narrow screens the same
+  // content needs more vertical room than a screen, so it flows instead.
   return (
-    <section className="flex h-screen w-full flex-col overflow-hidden bg-background py-4">
-      <div className="container flex h-full flex-col justify-center gap-4">
+    <section className="flex w-full flex-col bg-background py-10 lg:h-screen lg:overflow-hidden lg:py-4">
+      <div className="container flex flex-col gap-6 lg:h-full lg:justify-center lg:gap-4">
         {/* Row 1 — headline left, protection card right */}
         <div className="grid shrink-0 grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_1fr]">
           <div className="flex flex-col gap-2">
             <span className="flex w-fit items-center gap-2 text-2xs font-semibold uppercase tracking-[0.2em] text-accent">
               The Insight <span className="h-px w-8 bg-accent/40" aria-hidden="true" />
             </span>
-            <h2 className="font-heading text-[2rem] font-bold leading-[1.12] tracking-tight text-primary xl:text-[2.5rem]">
+            <h2 className="font-heading text-[1.6rem] font-bold leading-[1.12] tracking-tight text-primary sm:text-[2rem] xl:text-[2.5rem]">
               Meaning can&rsquo;t be recovered 
              
               <br />
@@ -65,6 +67,7 @@ export function SemanticLayer() {
           <div className="min-h-0">
             <FlowDiagram />
           </div>
+
 
           <div className="flex flex-col justify-center gap-3 rounded-xl bg-[#3b1c84] p-5 text-white">
             <span className="flex w-fit items-center gap-2 text-2xs font-semibold uppercase tracking-[0.2em] text-white/70">

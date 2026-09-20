@@ -70,7 +70,7 @@ function Wires({ side }: { side: "left" | "right" }) {
   const mid = 50;
 
   return (
-    <div className="flex min-h-0 flex-col">
+    <div className="hidden min-h-0 flex-col lg:flex">
       {/* Spacer matching the column heading, so the wires start level with the cards. */}
       <p className="mb-2 text-[11px] font-bold uppercase leading-normal tracking-wide opacity-0" aria-hidden="true">
         .
@@ -147,14 +147,28 @@ function Wires({ side }: { side: "left" | "right" }) {
 
 export function FlowDiagram() {
   return (
-    <div className="flex w-full flex-col rounded-xl border border-border bg-secondary/20 p-3">
-      <div className="grid grid-cols-[1fr_52px_1.15fr_52px_1fr] gap-0">
+    <div className="relative flex w-full flex-col rounded-xl border border-border bg-secondary/20 p-3">
+      {/* Below lg the three groups stack into one column. The fanned side wires
+          are a three-across construction, so they are replaced by a single
+          vertical trunk running the full height behind the boxes — the same
+          "everything flows through Matsya" reading, rotated 90°. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-3 left-1/2 z-0 w-0.5 origin-top -translate-x-1/2 animate-line-grow rounded-full bg-[#2563ff]/45 lg:hidden"
+      >
+        <span className="block h-full w-full animate-line-glow rounded-full bg-[#2563ff]/70" />
+      </span>
+
+      <div className="relative z-10 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_52px_1.15fr_52px_1fr] lg:gap-0">
         {/* Left column */}
         <div className="flex min-h-0 flex-col">
           <p className="mb-2 text-center font-heading text-[11px] font-bold uppercase tracking-wide text-primary">
             Your Existing Stack
           </p>
-          <div className="flex flex-col gap-1.5">
+          {/* One column at every width: the trunk line runs down the centre, so
+              a two-up grid would leave it passing between the cards, not behind.
+              The wider mobile gap is what makes the line visible between boxes. */}
+          <div className="mx-auto flex w-full max-w-sm flex-col gap-3 lg:max-w-none lg:gap-1.5">
             {SOURCES.map((s) => (
               <div
                 key={s.label}
@@ -173,8 +187,8 @@ export function FlowDiagram() {
         <Wires side="left" />
 
         {/* Center Matsya card */}
-        <div className="flex min-h-0 items-center">
-          <div className="flex w-full flex-col gap-2 rounded-2xl border-2 border-[#2563ff]/70 bg-white p-4 shadow-[0_0_28px_0_rgba(37,99,255,0.35)]">
+        <div className="flex min-h-0 items-center justify-center">
+          <div className="mx-auto flex w-full max-w-sm flex-col gap-2 rounded-2xl border-2 border-[#2563ff]/70 bg-card p-4 shadow-[0_0_28px_0_rgba(37,99,255,0.35)] lg:max-w-none">
             <div className="flex flex-col items-center gap-1 pb-2">
               <Image src="/logo.png" alt="Matsya" width={240} height={64} className="h-11 w-auto object-contain" />
               <p className="text-[10px] font-medium uppercase tracking-[0.3em] text-muted-foreground">
@@ -182,8 +196,8 @@ export function FlowDiagram() {
               </p>
             </div>
             {FEATURES.map((f) => (
-              <div key={f.title} className="flex items-center gap-3 rounded-lg bg-[#eef2ff] px-3 py-2.5">
-                <span className="flex shrink-0 items-center justify-center text-[#2563ff]" aria-hidden="true">
+              <div key={f.title} className="flex items-center gap-3 rounded-lg bg-[#eef2ff] px-3 py-2.5 dark:bg-accent/15">
+                <span className="flex shrink-0 items-center justify-center text-[#2563ff] dark:text-accent" aria-hidden="true">
                   <f.icon className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
@@ -203,7 +217,7 @@ export function FlowDiagram() {
           <p className="mb-2 text-center font-heading text-[11px] font-bold uppercase tracking-wide text-primary">
             Intelligent Enterprise
           </p>
-          <div className="flex flex-col gap-1.5">
+          <div className="mx-auto flex w-full max-w-sm flex-col gap-3 lg:max-w-none lg:gap-1.5">
             {OUTPUTS.map((o) => (
               <div
                 key={o.label}

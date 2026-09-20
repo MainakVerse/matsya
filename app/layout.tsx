@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
@@ -12,8 +12,20 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Matsya — Semantic Preservation for AI",
+  title: "Matsya — AI Business Analyst",
   description: "Matsya grounds AI assistants in real business logic. Meaning can't be recovered downstream — only preserved upstream.",
+  icons: {
+    icon: "/favicon.png",
+    apple: "/favicon.png",
+  },
+};
+
+// Next's default viewport omits viewport-fit; set it explicitly so the layout
+// respects notched-device safe areas and never zooms out on small screens.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 // Root layout stays chrome-free: the landing page owns its own nav/footer,

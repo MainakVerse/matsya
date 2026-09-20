@@ -65,7 +65,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ChevronsLeft, ChevronsRight, Waves } from "lucide-react";
 import { NAV_GROUPS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
@@ -80,12 +80,19 @@ export function SideNav() {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
 
+  // A 240px rail leaves too little room for content on a phone, so the rail
+  // starts collapsed there. Set once on mount — after that the user's own
+  // collapse choice wins at every width.
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 1023px)").matches) setCollapsed(true);
+  }, []);
+
   return (
     <TooltipProvider delayDuration={200}>
       <aside
         className={cn(
           "flex h-screen shrink-0 flex-col border-r border-border bg-card py-1 transition-[width] duration-150",
-          collapsed ? "w-16-rail" : "w-60"
+          collapsed ? "w-16-rail" : "w-[min(15rem,70vw)] lg:w-60"
         )}
         aria-label="Primary"
       >

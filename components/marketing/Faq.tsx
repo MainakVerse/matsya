@@ -69,19 +69,19 @@ export function Faq() {
   return (
     <section
       id="faq"
-      className="flex max-h-[98vh] min-h-[98vh] w-full flex-col overflow-hidden bg-background pb-4 pt-3"
+      className="flex w-full flex-col bg-background py-10 lg:max-h-[98vh] lg:min-h-[98vh] lg:overflow-hidden lg:pb-4 lg:pt-3"
     >
-      <div className="container flex h-full min-h-0 flex-col gap-3">
+      <div className="container flex min-h-0 flex-col gap-5 lg:h-full lg:gap-3">
         {/* Row 1 — intro rail + accordion */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-5 overflow-hidden lg:grid-cols-[0.82fr_2fr]">
+        <div className="grid min-h-0 grid-cols-1 gap-5 lg:flex-1 lg:overflow-hidden lg:grid-cols-[0.82fr_2fr]">
           {/* Left rail */}
-          <div className="flex min-h-0 flex-col gap-3 overflow-hidden lg:border-r lg:border-border lg:pr-5">
+          <div className="flex min-h-0 flex-col gap-3 lg:overflow-hidden lg:border-r lg:border-border lg:pr-5">
             <div className="flex shrink-0 flex-col gap-2">
               <span className="flex w-fit items-center gap-2 text-2xs font-semibold uppercase tracking-[0.2em] text-foreground/70">
                 FAQ
                 <span className="h-px w-8 bg-primary/40" aria-hidden="true" />
               </span>
-              <h2 className="font-heading text-[1.75rem] font-bold leading-[1.1] tracking-tight text-primary xl:text-[2rem]">
+              <h2 className="font-heading text-[1.6rem] font-bold leading-[1.1] tracking-tight text-primary sm:text-[1.75rem] xl:text-[2rem]">
                 Questions?
                 <br />
                 We&rsquo;ve got <span className="italic text-accent">answers.</span>
@@ -118,7 +118,7 @@ export function Faq() {
           </div>
 
           {/* Accordion */}
-          <ul className="flex min-h-0 flex-col gap-1 overflow-hidden">
+          <ul className="flex min-h-0 flex-col gap-1 lg:overflow-hidden">
             {FAQS.map((f, i) => {
               const isOpen = i === open;
               return (
@@ -140,7 +140,9 @@ export function Faq() {
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <span
-                      className={`min-w-0 flex-1 truncate text-[13px] leading-tight ${
+                      // Truncating only makes sense in the height-locked desktop
+                      // layout; on mobile the question wraps in full.
+                      className={`min-w-0 flex-1 text-[13px] leading-tight lg:truncate ${
                         isOpen ? "font-semibold text-foreground" : "text-foreground/90"
                       }`}
                     >
@@ -153,7 +155,7 @@ export function Faq() {
                     )}
                   </button>
                   {isOpen ? (
-                    <p className="px-3 pb-2.5 pl-[3.25rem] text-[12px] leading-relaxed text-muted-foreground">
+                    <p className="px-3 pb-2.5 pl-10 text-[12px] leading-relaxed text-muted-foreground sm:pl-[3.25rem]">
                       {f.a}
                     </p>
                   ) : null}
@@ -178,7 +180,7 @@ export function Faq() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 xs:grid-cols-2 lg:grid-cols-4">
             {RESOURCES.map((r) => (
               <div
                 key={r.title}

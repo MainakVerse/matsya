@@ -7,16 +7,25 @@ import { RotatingHeadline } from "@/components/marketing/RotatingHeadline";
 export function Hero() {
   return (
     <section
-      className="flex h-[calc(100vh-4rem)] w-full flex-col overflow-hidden bg-center bg-no-repeat py-4"
+      className="relative flex w-full flex-col gap-8 overflow-hidden bg-background bg-center bg-no-repeat py-10 lg:h-[calc(100vh-4rem)] lg:gap-0 lg:py-4"
       style={{ backgroundImage: "url('/bg.png')", backgroundSize: "100% 100%" }}
     >
-      <div className="container grid flex-1 grid-cols-1 items-center gap-10 lg:grid-cols-2">
+      {/* bg.png is a light asset. On dark it would sit as a bright slab against
+          the navy page, so tint it back down instead of shipping a second image. */}
+      <div
+        className="pointer-events-none absolute inset-0 hidden bg-background/85 dark:block"
+        aria-hidden="true"
+      />
+      <div className="container relative grid flex-1 grid-cols-1 items-center gap-10 lg:grid-cols-2">
         {/* Left: copy */}
         <div className="flex flex-col justify-center gap-5">
-          <span className="w-fit text-sm font-semibold uppercase tracking-widest text-accent">
+          <span className="w-fit text-xs font-semibold uppercase tracking-widest text-accent sm:text-sm">
             Semantic restructuring for enterprise AI
           </span>
-          <h1 className="text-balance font-heading text-6xl font-semibold leading-[1.08] tracking-tight xl:text-7xl">
+          {/* Base size is capped at 2rem: RotatingHeadline reserves the width of
+              its longest phrase on one line, which overflows a 320px viewport
+              at text-4xl. */}
+          <h1 className="text-balance font-heading text-[2rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
             <span className="text-primary">Your Trusted AI</span>
             <br />
             <RotatingHeadline />
@@ -39,7 +48,7 @@ export function Hero() {
         </div>
 
         {/* Right: hero image, centered */}
-        <div className="hidden items-center justify-center lg:flex">
+        <div className="flex items-center justify-center">
           <Image
             src="/hero.png"
             alt="Matsya product preview"
@@ -53,7 +62,7 @@ export function Hero() {
 
       {/* Trust badges — pinned to the bottom of the viewport */}
       <div className="container">
-        <div className="grid grid-cols-2 items-stretch rounded-2xl border border-white/40 bg-white/30 px-6 py-5 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-white/5 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-1 items-stretch gap-y-3 rounded-2xl border border-white/40 bg-white/30 px-4 py-5 shadow-lg backdrop-blur-xl dark:border-border dark:bg-card/70 xs:grid-cols-2 sm:grid-cols-3 sm:gap-y-4 sm:px-6 lg:grid-cols-5 lg:gap-y-0">
           {[
             { label: "DPDP", desc: "India's Data Protection Compliance" },
             { label: "CERT-In", desc: "Empanelled Service Provider" },
@@ -63,7 +72,7 @@ export function Hero() {
           ].map((badge, i) => (
             <div
               key={badge.label}
-              className={`relative flex items-center gap-2.5 px-4 py-1 first:pl-0 last:pr-0 ${
+              className={`relative flex items-center gap-2.5 py-1 sm:px-4 sm:first:pl-0 sm:last:pr-0 ${
                 i % 3 === 0 ? "sm:pl-0 lg:pl-4" : ""
               }`}
             >
@@ -71,7 +80,7 @@ export function Hero() {
                 <span
                   aria-hidden="true"
                   className={`absolute inset-y-2 left-0 hidden w-px origin-center animate-line-grow bg-accent/40 ${
-                    i % 3 === 0 ? "sm:hidden lg:block" : "sm:block"
+                    i % 3 === 0 ? "lg:block" : "sm:block"
                   }`}
                   style={{ animationDelay: `${i * 150}ms` }}
                 >

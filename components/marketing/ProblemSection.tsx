@@ -36,7 +36,7 @@ export function ProblemSection() {
           <span className="flex w-fit items-center gap-2 text-sm font-semibold uppercase tracking-widest text-accent">
             The Problem <span className="h-px w-8 bg-accent/40" aria-hidden="true" />
           </span>
-          <h2 className="text-balance font-heading text-5xl font-semibold leading-[1.1] tracking-tight text-primary xl:text-6xl">
+          <h2 className="text-balance font-heading text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-primary sm:text-4xl lg:text-5xl xl:text-6xl">
             Your stack knows what and where,
             <br />
             but forgot <span className="italic text-accent">why.</span>
@@ -59,10 +59,12 @@ export function ProblemSection() {
         </div>
 
         {/* Right: mockup */}
-        <div className="hidden justify-center lg:flex">
-          <div className="grid w-full max-w-xl grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-start gap-3">
-            {/* Sources stack */}
-            <div className="flex flex-col gap-2">
+        <div className="flex justify-center">
+          {/* Below sm the two panes stack: side by side they'd squeeze the chat
+              card past the point where its numbers and badges stay readable. */}
+          <div className="grid w-full max-w-xl grid-cols-1 items-start gap-3 sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+            {/* Sources stack — a grid while stacked, a column once beside the chat. */}
+            <div className="grid grid-cols-2 gap-2 xs:grid-cols-3 sm:flex sm:flex-col">
               {SOURCES.map((s) => (
                 <div
                   key={s.label}

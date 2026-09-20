@@ -111,7 +111,7 @@ export function ObjectPanel() {
   const tab = TAB_DATA[active];
 
   return (
-    <div className="flex min-h-0 flex-col gap-2 overflow-hidden rounded-xl border border-primary/40 bg-card p-3 shadow-lg shadow-primary/10">
+    <div className="flex min-h-0 flex-col gap-2 rounded-xl border border-primary/40 bg-card p-3 shadow-lg shadow-primary/10 lg:overflow-hidden">
       {/* Object header */}
       <div className="flex shrink-0 items-center gap-2">
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-accent/12 text-accent" aria-hidden="true">
@@ -130,7 +130,9 @@ export function ObjectPanel() {
       </div>
 
       {/* Tabs */}
-      <div className="flex shrink-0 gap-2.5 border-b border-border" role="tablist">
+      {/* Five tabs do not fit a phone-width panel; scroll them rather than
+          wrapping, so the underline stays on one row. */}
+      <div className="thin-scrollbar flex shrink-0 gap-2.5 overflow-x-auto border-b border-border" role="tablist">
         {PANEL_TABS.map((t) => (
           <button
             key={t}
@@ -156,7 +158,7 @@ export function ObjectPanel() {
       </div>
 
       {/* Rows */}
-      <ul className="flex min-h-0 flex-col gap-1.5 overflow-hidden" role="tabpanel">
+      <ul className="flex min-h-0 flex-col gap-1.5 lg:overflow-hidden" role="tabpanel">
         {tab.rows.map((r) => (
           <li
             key={r.title}

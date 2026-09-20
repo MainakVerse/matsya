@@ -8,10 +8,16 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: "1.5rem",
+      // 1rem gutter on phones, the original 1.5rem from sm up.
+      padding: { DEFAULT: "1rem", sm: "1.5rem" },
       screens: { "2xl": "1400px" },
     },
     extend: {
+      // Small-phone breakpoint: 320–400px devices keep single-column stacks,
+      // anything wider can afford two columns.
+      screens: {
+        xs: "400px",
+      },
       fontFamily: {
         sans: ["ui-sans-serif", "system-ui", "sans-serif"],
         serif: ["ui-serif", "Georgia", "serif"],

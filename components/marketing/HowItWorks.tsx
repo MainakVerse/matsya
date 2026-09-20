@@ -47,9 +47,14 @@ function StepHeader({ n, title, sub }: { n: string; title: string; sub: string }
 }
 
 export function HowItWorks() {
+  // The 98vh lock fits three dense step cards side by side. Stacked on a
+  // phone they need far more height, so the lock only applies from lg up.
   return (
-    <section id="how-it-works" className="flex max-h-[98vh] min-h-[98vh] w-full flex-col overflow-hidden bg-background pb-6 pt-2">
-      <div className="container flex h-full flex-col gap-3">
+    <section
+      id="how-it-works"
+      className="flex w-full flex-col bg-background py-10 lg:max-h-[98vh] lg:min-h-[98vh] lg:overflow-hidden lg:pb-6 lg:pt-2"
+    >
+      <div className="container flex flex-col gap-5 lg:h-full lg:gap-3">
         {/* Heading */}
         <div className="flex shrink-0 flex-col items-center gap-1 text-center">
           <span className="flex items-center gap-3 text-2xs font-semibold uppercase tracking-[0.2em] text-primary">
@@ -57,16 +62,16 @@ export function HowItWorks() {
             How it works
             <span className="h-px w-8 bg-primary/40" aria-hidden="true" />
           </span>
-          <h2 className="font-heading text-[2rem] font-bold leading-tight tracking-tight text-primary">
+          <h2 className="font-heading text-[1.6rem] font-bold leading-tight tracking-tight text-primary sm:text-[2rem]">
             From real work to real answers.
           </h2>
-          <p className="text-[15px] text-muted-foreground">
+          <p className="text-[13px] text-muted-foreground sm:text-[15px]">
             Three simple steps to make your enterprise AI grounded in your business logic.
           </p>
         </div>
 
         {/* Three steps */}
-        <div className="grid min-h-0 flex-1 grid-cols-1 items-stretch gap-3 overflow-hidden lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
+        <div className="grid min-h-0 grid-cols-1 items-stretch gap-3 lg:flex-1 lg:overflow-hidden lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
           {/* 01 — Capture */}
           <div className="flex min-h-0 flex-col gap-2.5 rounded-xl border border-primary/40 bg-secondary/20 p-3.5 shadow-lg shadow-primary/10">
             <StepHeader n="01" title="Capture" sub="Meetings + ITSM (and more)" />
@@ -74,7 +79,7 @@ export function HowItWorks() {
               Matsya captures business context at the point of change — from your meetings, ITSM
               tickets and existing systems.
             </p>
-            <div className="grid min-h-0 grid-cols-2 items-start gap-2">
+            <div className="grid min-h-0 grid-cols-1 items-start gap-2 xs:grid-cols-2">
               <div className="flex flex-col gap-1">
                 {SOURCES.map((s) => (
                   <div key={s.label} className="flex items-start gap-1.5 rounded-md border border-border bg-card px-2 py-1.5">

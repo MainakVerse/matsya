@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Bot, PanelRightClose, PanelRightOpen, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,12 @@ const MOCK_MESSAGES = [
 export function OrchestratorRail() {
   const [collapsed, setCollapsed] = useState(false);
 
+  // Same reasoning as SideNav: a 320px rail plus the nav rail leaves no usable
+  // content column on a phone, so it starts collapsed below lg.
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 1023px)").matches) setCollapsed(true);
+  }, []);
+
   if (collapsed) {
     return (
       <div className="flex h-screen w-12 shrink-0 flex-col items-center border-l border-border bg-card py-2">
@@ -37,7 +43,7 @@ export function OrchestratorRail() {
 
   return (
     <aside
-      className="flex h-screen w-80 shrink-0 flex-col border-l border-border bg-card"
+      className="flex h-screen w-[min(20rem,80vw)] shrink-0 flex-col border-l border-border bg-card lg:w-80"
       aria-label="AI Orchestrator"
     >
       <div className="flex h-11 shrink-0 items-center justify-between border-b border-border px-3">
