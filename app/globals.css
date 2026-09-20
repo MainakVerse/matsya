@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Calm enterprise light theme — cool neutrals, one accent. */
+    --background: 210 20% 98%;
+    --foreground: 222 20% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 20% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 20% 12%;
+
+    /* Brand violet (#3B1C84) — headings and buttons unless stated otherwise. */
+    --primary: 258 65% 31%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 16% 93%;
+    --secondary-foreground: 222 20% 12%;
+
+    --muted: 210 16% 93%;
+    --muted-foreground: 215 14% 42%;
+
+    --accent: 243 75% 59%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 60% 32%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 40%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 214 15% 88%;
+    --input: 214 15% 88%;
+    --ring: 243 75% 59%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Dark theme mirrors the same relationships — swap values, not structure. */
+    --background: 222 22% 8%;
+    --foreground: 210 20% 94%;
+
+    --card: 222 20% 11%;
+    --card-foreground: 210 20% 94%;
+
+    --popover: 222 20% 11%;
+    --popover-foreground: 210 20% 94%;
+
+    /* Lighter tint of the brand violet so headings stay legible on dark. */
+    --primary: 258 70% 72%;
+    --primary-foreground: 222 20% 12%;
+
+    --secondary: 222 16% 16%;
+    --secondary-foreground: 210 20% 94%;
+
+    --muted: 222 16% 16%;
+    --muted-foreground: 215 14% 65%;
+
+    --accent: 243 85% 70%;
+    --accent-foreground: 222 20% 8%;
+
+    --destructive: 0 63% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 50% 45%;
+    --success-foreground: 222 20% 8%;
+
+    --warning: 38 85% 55%;
+    --warning-foreground: 222 20% 8%;
+
+    --border: 222 14% 20%;
+    --input: 222 14% 20%;
+    --ring: 243 85% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  /* Visible focus ring everywhere — WCAG 2.2 keyboard nav requirement. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+/* Slim scrollbars for content areas that DO scroll (main panel, chat log).
+   The side-navbar itself must never need this — see SideNav.tsx comment. */
+.thin-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+.thin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
